@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sacred Journey - Umrah Trips</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #046a38;
+            --secondary: #f5f5f5;
+            --accent: #c59a4e;
+            --text: #333;
+            --light: #fff;
+        }
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+        }
+       
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+       
+        ul {
+            list-style: none;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+       
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--light);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+       
+        .btn:hover {
+            background: #034a2a;
+            transform: translateY(-2px);
+        }
+       
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2.5rem;
+            position: relative;
+        }
+       
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+        }
+       
+        /* Header & Navigation */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+       
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+       
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+       
+        .logo span {
+            color: var(--accent);
+        }
+       
+        .nav-links {
+            display: flex;
+        }
+       
+        .nav-links li {
+            margin-left: 30px;
+        }
+       
+        .nav-links a {
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+       
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+       
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+       
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://i.pinimg.com/736x/a3/81/57/a3815730ed7a4e069eeff3c4740b522b.jpg');
+            background-size: fill;
+            background-position: center;
+           
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--light);
+            margin-top: 80px;
+        }
+       
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+       
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+       
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+       
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+       
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+       
+        .about-text {
+            flex: 1;
+        }
+       
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+       
+        .about-text p {
+            margin-bottom: 15px;
+        }
+       
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+       
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+       
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+       
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--secondary);
+        }
+       
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+       
+        .service-card {
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+       
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+       
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+       
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+       
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+       
+        .service-content {
+            padding: 20px;
+        }
+       
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+       
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+       
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+       
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            height: 250px;
+        }
+       
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+       
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+       
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+       
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+       
+        .gallery-overlay i {
+            color: var(--light);
+            font-size: 2rem;
+        }
+       
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--secondary);
+        }
+       
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+       
+        .testimonial {
+            background: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            display: none;
+        }
+       
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+       
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+       
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--accent);
+        }
+       
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+       
+        .testimonial h4 {
+            color: var(--primary);
+        }
+       
+        .testimonial-rating {
+            color: var(--accent);
+            margin-top: 10px;
+        }
+       
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+       
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            background: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+       
+        .slider-dot.active {
+            background: var(--primary);
+        }
+       
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+       
+        .contact-container {
+            display: flex;
+            gap: 50px;
+        }
+       
+        .contact-info {
+            flex: 1;
+        }
+       
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+       
+        .contact-info p {
+            margin-bottom: 30px;
+        }
+       
+        .contact-details {
+            margin-bottom: 30px;
+        }
+       
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+       
+        .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+       
+        .contact-form {
+            flex: 1;
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+       
+        .form-group {
+            margin-bottom: 20px;
+        }
+       
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+       
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+       
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+       
+        .submit-btn {
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+       
+        .submit-btn:hover {
+            background: #034a2a;
+        }
+       
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--light);
+            padding: 50px 0 20px;
+        }
+       
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+       
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+       
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+       
+        .footer-column p {
+            margin-bottom: 15px;
+        }
+       
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+       
+        .footer-links a {
+            color: var(--light);
+            transition: color 0.3s ease;
+        }
+       
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+       
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+       
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--light);
+            transition: all 0.3s ease;
+        }
+       
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+       
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+       
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+           
+            .contact-container {
+                flex-direction: column;
+            }
+        }
+       
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--light);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: left 0.3s ease;
+            }
+           
+            .nav-links.active {
+                left: 0;
+            }
+           
+            .nav-links li {
+                margin: 15px 0;
+            }
+           
+            .hamburger {
+                display: block;
+            }
+           
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+           
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+       
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+           
+            .hero p {
+                font-size: 1rem;
+            }
+           
+            .btn {
+                padding: 8px 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Sacred<span>Journey</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+ 
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Experience the Spiritual Journey of Umrah</h1>
+                <p>Join our guided Umrah trips to the holy cities of Makkah and Madinah with premium services and comfortable accommodations.</p>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Our Umrah Trips</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Spiritual Journey Starts Here</h3>
+                    <p>Sacred Journey is a leading provider of Umrah pilgrimage services, dedicated to helping Muslims fulfill their religious obligations with ease and comfort.</p>
+                    <p>With over 15 years of experience in organizing spiritual journeys, we take pride in offering comprehensive Umrah packages that cater to all your needs.</p>
+                    <p>Our team of experienced professionals ensures that every aspect of your pilgrimage is handled with care, from visa processing to accommodation and transportation in the holy cities.</p>
+                    <a href="#services" class="btn">Our Services</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Kaaba at night">
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+               
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://i.pinimg.com/736x/f8/e2/e4/f8e2e4189b162335dca6c3f8f8964ba2.jpg" alt="Visa">
+                    </div>
+                    <div class="service-content">
+                        <h3>Premium Accommodation</h3>
+                        <p>Stay in comfortable hotels located within walking distance of the Holy Masjid in Makkah and Madinah.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Accommodation">
+                    </div>
+                    <div class="service-content">
+                        <h3>Premium Accommodation</h3>
+                        <p>Stay in comfortable hotels located within walking distance of the Holy Masjid in Makkah and Madinah.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1506012787146-f92b2d7d6d96?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Transportation">
+                    </div>
+                    <div class="service-content">
+                        <h3>Transportation</h3>
+                        <p>Enjoy hassle-free transportation between cities and airports with our modern, air-conditioned vehicles.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Guided Tours">
+                    </div>
+                    <div class="service-content">
+                        <h3>Guided Tours</h3>
+                        <p>Our knowledgeable guides will accompany you throughout your journey, providing spiritual guidance and historical insights.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Ziyarat Packages">
+                    </div>
+                    <div class="service-content">
+                        <h3>Ziyarat Packages</h3>
+                        <p>Visit important Islamic historical sites in Makkah and Madinah with our specially curated ziyarat packages.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="24/7 Support">
+                    </div>
+                    <div class="service-content">
+                        <h3>24/7 Support</h3>
+                        <p>Our dedicated team is available round the clock to assist you with any needs during your pilgrimage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544572571-ab94fd872ce4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Makkah">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/a3/81/57/a3815730ed7a4e069eeff3c4740b522b.jpg" alt="Madinah">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/df/b3/f0/dfb3f0e1c50b048bb09f55b215f1e8d0.jpg" alt="Kaaba">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/02/58/a4/0258a444aebc8bfba3891c466cf8b458.jpg" alt="Haram">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/df/b3/f0/dfb3f0e1c50b048bb09f55b215f1e8d0.jpg" alt="Kaaba">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/02/58/a4/0258a444aebc8bfba3891c466cf8b458.jpg" alt="Haram">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/df/b3/f0/dfb3f0e1c50b048bb09f55b215f1e8d0.jpg" alt="Kaaba">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/02/58/a4/0258a444aebc8bfba3891c466cf8b458.jpg" alt="Haram">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+               
+         
+         
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Pilgrims Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <img src="https://randomuser.me/api/portraits/men/31.jpg" alt="Elsheikh K.">
+                    <p>"The Sacred Journey team made my Umrah experience truly unforgettable. Their attention to detail and spiritual guidance enhanced my pilgrimage beyond expectations."</p>
+                    <h4>Elsheikh K.</h4>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ahmed M.">
+                    <p>"As a first-time pilgrim, I was nervous about the process. Sacred Journey took care of everything, allowing me to focus solely on my spiritual journey."</p>
+                    <h4>Ahmed M.</h4>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="Fatima A.">
+                    <p>"The hotels were excellent, the transportation was always on time, and our guide was incredibly knowledgeable. I highly recommend Sacred Journey for Umrah."</p>
+                    <h4>Khamis A.</h4>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                    <div class="slider-dot" data-index="2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Ready to begin your spiritual journey? Contact us today to learn more about our Umrah packages and special offers.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Islamic Way, Makkah Road, Jeddah, Saudi Arabia</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+966 12 345 6789</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@sacredjourney.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-image">
+                        <img style="height: 80vh; width: 100%; border-radius: 10px;"
+                        src="https://i.pinimg.com/736x/6d/e3/8c/6de38cb7d68ef4823059c750608a2d9b.jpg" alt="Contact Us" style="width:100%; border-radius:10px;">
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="umrahForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="package">Package Interest</label>
+                            <select id="package" class="form-control" required>
+                                <option value="">Select a package</option>
+                                <option value="basic">Basic Umrah Package</option>
+                                <option value="premium">Premium Umrah Package</option>
+                                <option value="family">Family Umrah Package</option>
+                                <option value="ramadan">Ramadan Special Package</option>
+                                <option value="custom">Custom Package</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="travelDate">Preferred Travel Date</label>
+                            <input type="date" id="travelDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Additional Information</label>
+                            <textarea id="message" class="form-control" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Inquiry</button>
+                    </form>
+                    <div id="formSuccess" style="display:none; margin-top:20px; padding:15px; background:#d4edda; color:#155724; border-radius:5px;">
+                        Thank you for your inquiry! We've received your information and will contact you shortly.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sacred Journey</h3>
+                    <p>Providing exceptional Umrah pilgrimage services since 2008. We are committed to making your spiritual journey comfortable and meaningful.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Umrah Packages</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Basic Package</a></li>
+                        <li><a href="#">Premium Package</a></li>
+                        <li><a href="#">Family Package</a></li>
+                        <li><a href="#">Ramadan Package</a></li>
+                        <li><a href="#">Hajj Package</a></li>
+                        <li><a href="#">Custom Package</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Islamic Way, Jeddah</li>
+                        <li><i class="fas fa-phone"></i> +966 12 345 6789</li>
+                        <li><i class="fas fa-envelope"></i> info@sacredjourney.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Sacred Journey. All Rights Reserved. | Designed with <i class="fas fa-heart"></i> for Umrah Pilgrims</p>
+            </div>
+        </div>
+    </footer>
+ 
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+       
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+       
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            // Smooth scroll to section
+                const targetId = link.getAttribute('href');
+                if(targetId !== '#') {
+                    event.preventDefault();
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+       
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.slider-dot');
+        let currentTestimonial = 0;
+       
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => testimonial.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+           
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+       
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const index = parseInt(dot.getAttribute('data-index'));
+                showTestimonial(index);
+            });
+        });
+       
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+       
+        // Contact Form Submission with Local Storage
+        const contactForm = document.getElementById('umrahForm');
+        const formSuccess = document.getElementById('formSuccess');
+       
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+           
+            // Get form values
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                package: document.getElementById('package').value,
+                travelDate: document.getElementById('travelDate').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toISOString()
+            };
+           
+            // Save to local storage
+            let inquiries = JSON.parse(localStorage.getItem('umrahInquiries')) || [];
+            inquiries.push(formData);
+            localStorage.setItem('umrahInquiries', JSON.stringify(inquiries));
+           
+            // Show success message
+            formSuccess.style.display = 'block';
+            contactForm.reset();
+           
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                formSuccess.style.display = 'none';
+            }, 5000);
+        });
+       
+        // Smooth scrolling for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
